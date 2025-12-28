@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - USK Services LLP</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        .admin-header {
+            text-align: center;
+            margin-bottom: 3rem;
+        }
+        
+        .admin-header h1 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .admin-nav {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .admin-nav-btn {
+            padding: 0.75rem 1.5rem;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+        
+        .admin-nav-btn:hover,
+        .admin-nav-btn.active {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+        }
+        
+        .admin-section {
+            display: none;
+        }
+        
+        .admin-section.active {
+            display: block;
+        }
+        
+        .submission-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1rem;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            border-left: 4px solid var(--primary-color);
+        }
+        
+        .submission-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+        
+        .submission-title {
+            font-weight: 600;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .submission-date {
+            color: #666;
+            font-size: 0.9rem;
+        }
+        
+        .submission-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        
+        .detail-item {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            color: #333;
+            margin-bottom: 0.25rem;
+            font-size: 0.9rem;
+        }
+        
+        .detail-value {
+            color: #666;
+            word-break: break-word;
+        }
+        
+        .submission-actions {
+            display: flex;
+            gap: 0.5rem;
+            justify-content: flex-end;
+        }
+        
+        .action-btn {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+        }
+        
+        .action-btn.view {
+            background: var(--primary-color);
+            color: white;
+        }
+        
+        .action-btn.delete {
+            background: #ef4444;
+            color: white;
+        }
+        
+        .action-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+        }
+        
+        .stat-label {
+            color: #666;
+            font-weight: 500;
+        }
+        
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: 3rem;
+            color: #666;
+        }
+        
+        .empty-state i {
+            font-size: 3rem;
+            color: #ddd;
+            margin-bottom: 1rem;
+        }
+        
+        @media (max-width: 768px) {
+            .admin-container {
+                padding: 1rem;
+            }
+            
+            .admin-nav {
+                flex-direction: column;
+            }
+            
+            .submission-details {
+                grid-template-columns: 1fr;
+            }
+            
+            .submission-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="/">USK Services LLP</a>
+            </div>
+            <div class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/services" class="nav-link">Services</a>
+                <a href="/clients" class="nav-link">For Clients</a>
+                <a href="/students" class="nav-link">For Students</a>
+                <a href="/contact" class="nav-link">Contact</a>
+            </div>
+            <div class="nav-toggle">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1><i class="fas fa-chart-line"></i> Admin Dashboard</h1>
+            <p>Manage submissions and view analytics</p>
+        </div>
+
+        <div class="admin-nav">
+            <button class="admin-nav-btn active" data-section="overview">
+                <i class="fas fa-tachometer-alt"></i> Overview
+            </button>
+            <button class="admin-nav-btn" data-section="client-requirements">
+                <i class="fas fa-building"></i> Client Requirements
+            </button>
+            <button class="admin-nav-btn" data-section="student-applications">
+                <i class="fas fa-user-graduate"></i> Student Applications
+            </button>
+            <button class="admin-nav-btn" data-section="contact-messages">
+                <i class="fas fa-envelope"></i> Contact Messages
+            </button>
+        </div>
+
+        <!-- Overview Section -->
+        <div id="overview" class="admin-section active">
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="total-clients">-</div>
+                    <div class="stat-label">Client Requirements</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-students">-</div>
+                    <div class="stat-label">Student Applications</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-messages">-</div>
+                    <div class="stat-label">Contact Messages</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-submissions">-</div>
+                    <div class="stat-label">Total Submissions</div>
+                </div>
+            </div>
+            
+            <div class="submission-card">
+                <h3>Recent Activity</h3>
+                <div id="recent-activity" class="loading">
+                    <i class="fas fa-spinner fa-spin"></i> Loading recent activity...
+                </div>
+            </div>
+        </div>
+
+        <!-- Client Requirements Section -->
+        <div id="client-requirements" class="admin-section">
+            <h2>Client Requirements</h2>
+            <div id="client-requirements-list" class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading client requirements...
+            </div>
+        </div>
+
+        <!-- Student Applications Section -->
+        <div id="student-applications" class="admin-section">
+            <h2>Student Applications</h2>
+            <div id="student-applications-list" class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading student applications...
+            </div>
+        </div>
+
+        <!-- Contact Messages Section -->
+        <div id="contact-messages" class="admin-section">
+            <h2>Contact Messages</h2>
+            <div id="contact-messages-list" class="loading">
+                <i class="fas fa-spinner fa-spin"></i> Loading contact messages...
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+    <script>
+        // Admin Dashboard functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const navButtons = document.querySelectorAll('.admin-nav-btn');
+            const sections = document.querySelectorAll('.admin-section');
+
+            // Navigation
+            navButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    const targetSection = button.getAttribute('data-section');
+                    
+                    // Update active states
+                    navButtons.forEach(btn => btn.classList.remove('active'));
+                    sections.forEach(section => section.classList.remove('active'));
+                    
+                    button.classList.add('active');
+                    document.getElementById(targetSection).classList.add('active');
+                    
+                    // Load data for the section
+                    loadSectionData(targetSection);
+                });
+            });
+
+            // Load initial data
+            loadOverviewData();
+        });
+
+        async function loadOverviewData() {
+            try {
+                const [clients, students, messages] = await Promise.all([
+                    fetch('/api/admin/client-requirements').then(r => r.json()),
+                    fetch('/api/admin/student-applications').then(r => r.json()),
+                    fetch('/api/admin/contact-messages').then(r => r.json())
+                ]);
+
+                document.getElementById('total-clients').textContent = clients.length;
+                document.getElementById('total-students').textContent = students.length;
+                document.getElementById('total-messages').textContent = messages.length;
+                document.getElementById('total-submissions').textContent = clients.length + students.length + messages.length;
+
+                // Show recent activity
+                const recentActivity = document.getElementById('recent-activity');
+                const allSubmissions = [
+                    ...clients.map(c => ({...c, type: 'Client Requirement', date: new Date(c.created_at)})),
+                    ...students.map(s => ({...s, type: 'Student Application', date: new Date(s.created_at)})),
+                    ...messages.map(m => ({...m, type: 'Contact Message', date: new Date(m.created_at)}))
+                ].sort((a, b) => b.date - a.date).slice(0, 5);
+
+                if (allSubmissions.length === 0) {
+                    recentActivity.innerHTML = '<div class="empty-state"><i class="fas fa-inbox"></i><p>No submissions yet</p></div>';
+                } else {
+                    recentActivity.innerHTML = allSubmissions.map(submission => `
+                        <div class="submission-card">
+                            <div class="submission-header">
+                                <div class="submission-title">${submission.type}</div>
+                                <div class="submission-date">${submission.date.toLocaleDateString()}</div>
+                            </div>
+                            <div class="submission-details">
+                                <div class="detail-item">
+                                    <div class="detail-label">Name/Company</div>
+                                    <div class="detail-value">${submission.company_name || submission.full_name || submission.name}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Email</div>
+                                    <div class="detail-value">${submission.email}</div>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+            } catch (error) {
+                console.error('Error loading overview data:', error);
+                document.getElementById('recent-activity').innerHTML = '<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading data</p></div>';
+            }
+        }
+
+        async function loadSectionData(section) {
+            const container = document.getElementById(`${section.replace('-', '-')}-list`);
+            
+            try {
+                const response = await fetch(`/api/admin/${section}`);
+                const data = await response.json();
+
+                if (data.length === 0) {
+                    container.innerHTML = `<div class="empty-state"><i class="fas fa-inbox"></i><p>No ${section.replace('-', ' ')} found</p></div>`;
+                    return;
+                }
+
+                container.innerHTML = data.map(item => createSubmissionCard(item, section)).join('');
+            } catch (error) {
+                console.error(`Error loading ${section} data:`, error);
+                container.innerHTML = `<div class="empty-state"><i class="fas fa-exclamation-triangle"></i><p>Error loading data</p></div>`;
+            }
+        }
+
+        function createSubmissionCard(item, type) {
+            const date = new Date(item.created_at).toLocaleDateString();
+            
+            switch (type) {
+                case 'client-requirements':
+                    return `
+                        <div class="submission-card">
+                            <div class="submission-header">
+                                <div class="submission-title">${item.company_name}</div>
+                                <div class="submission-date">${date}</div>
+                            </div>
+                            <div class="submission-details">
+                                <div class="detail-item">
+                                    <div class="detail-label">Contact Person</div>
+                                    <div class="detail-value">${item.contact_person}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Email</div>
+                                    <div class="detail-value">${item.email}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Phone</div>
+                                    <div class="detail-value">${item.phone}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Service Type</div>
+                                    <div class="detail-value">${item.service_type}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Technology Domain</div>
+                                    <div class="detail-value">${item.technology_domain}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Budget Range</div>
+                                    <div class="detail-value">${item.budget_range}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Timeline</div>
+                                    <div class="detail-value">${item.timeline}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Project Description</div>
+                                    <div class="detail-value">${item.project_description}</div>
+                                </div>
+                            </div>
+                            <div class="submission-actions">
+                                <button class="action-btn view" onclick="viewSubmission(${item.id}, 'client')">View Details</button>
+                                <button class="action-btn delete" onclick="deleteSubmission(${item.id}, 'client')">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                
+                case 'student-applications':
+                    return `
+                        <div class="submission-card">
+                            <div class="submission-header">
+                                <div class="submission-title">${item.full_name}</div>
+                                <div class="submission-date">${date}</div>
+                            </div>
+                            <div class="submission-details">
+                                <div class="detail-item">
+                                    <div class="detail-label">Email</div>
+                                    <div class="detail-value">${item.email}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Phone</div>
+                                    <div class="detail-value">${item.phone}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Education Level</div>
+                                    <div class="detail-value">${item.education_level}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Institution</div>
+                                    <div class="detail-value">${item.institution}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Program Interest</div>
+                                    <div class="detail-value">${item.program_interest}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Experience Level</div>
+                                    <div class="detail-value">${item.experience_level}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Skills</div>
+                                    <div class="detail-value">${item.skills}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Career Goals</div>
+                                    <div class="detail-value">${item.career_goals}</div>
+                                </div>
+                            </div>
+                            <div class="submission-actions">
+                                <button class="action-btn view" onclick="viewSubmission(${item.id}, 'student')">View Details</button>
+                                <button class="action-btn delete" onclick="deleteSubmission(${item.id}, 'student')">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                
+                case 'contact-messages':
+                    return `
+                        <div class="submission-card">
+                            <div class="submission-header">
+                                <div class="submission-title">${item.subject}</div>
+                                <div class="submission-date">${date}</div>
+                            </div>
+                            <div class="submission-details">
+                                <div class="detail-item">
+                                    <div class="detail-label">Name</div>
+                                    <div class="detail-value">${item.name}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Email</div>
+                                    <div class="detail-value">${item.email}</div>
+                                </div>
+                                <div class="detail-item">
+                                    <div class="detail-label">Message</div>
+                                    <div class="detail-value">${item.message}</div>
+                                </div>
+                            </div>
+                            <div class="submission-actions">
+                                <button class="action-btn view" onclick="viewSubmission(${item.id}, 'message')">View Details</button>
+                                <button class="action-btn delete" onclick="deleteSubmission(${item.id}, 'message')">Delete</button>
+                            </div>
+                        </div>
+                    `;
+                
+                default:
+                    return '';
+            }
+        }
+
+        function viewSubmission(id, type) {
+            // Implement detailed view functionality
+            alert(`Viewing ${type} submission ${id}`);
+        }
+
+        function deleteSubmission(id, type) {
+            if (confirm(`Are you sure you want to delete this ${type} submission?`)) {
+                // Implement delete functionality
+                alert(`Deleting ${type} submission ${id}`);
+            }
+        }
+    </script>
+</body>
+</html>

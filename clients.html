@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Clients - USK Services LLP</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>USK Services LLP</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="about.html" class="nav-link">About Us</a>
+                </li>
+                <li class="nav-item">
+                    <a href="services.html" class="nav-link">Services</a>
+                </li>
+                <li class="nav-item">
+                    <a href="clients.html" class="nav-link active">For Clients</a>
+                </li>
+                <li class="nav-item">
+                    <a href="students.html" class="nav-link">For Students</a>
+                </li>
+                <li class="nav-item">
+                    <a href="contact.html" class="nav-link">Contact</a>
+                </li>
+            </ul>
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="container">
+            <h1>For Clients</h1>
+            <p>Empower Your Business with the Right Talent & Expertise</p>
+        </div>
+    </section>
+
+    <!-- Client Services Section -->
+    <section class="client-services">
+        <div class="container">
+            <div class="services-overview">
+                <h2>How We Help Your Business</h2>
+                <div class="services-list">
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <i class="fas fa-clipboard-list"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Post Your Requirements</h3>
+                            <p>Submit your project requirement or manpower need with us through our easy-to-use form.</p>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <i class="fas fa-cogs"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Custom Solutions</h3>
+                            <p>We provide custom consultancy solutions or trained candidates tailored to your specific needs.</p>
+                        </div>
+                    </div>
+                    <div class="service-item">
+                        <div class="service-icon">
+                            <i class="fas fa-network-wired"></i>
+                        </div>
+                        <div class="service-content">
+                            <h3>Industry Network</h3>
+                            <p>Benefit from our industry-academia network and ready talent pool of skilled professionals.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Requirement Form Section -->
+    <section class="form-section">
+        <div class="container">
+            <div class="form-container">
+                <h2>📌 Submit Requirement Form</h2>
+                <p>Tell us about your project or manpower needs and we'll get back to you with the best solutions.</p>
+                
+                <form id="requirementForm" class="requirement-form">
+                    <div class="form-group">
+                        <label for="companyName">Company Name *</label>
+                        <input type="text" id="companyName" name="companyName" required>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="contactPerson">Contact Person *</label>
+                            <input type="text" id="contactPerson" name="contactPerson" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="designation">Designation</label>
+                            <input type="text" id="designation" name="designation">
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="email">Email Address *</label>
+                            <input type="email" id="email" name="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number *</label>
+                            <input type="tel" id="phone" name="phone" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="serviceType">Type of Service Required *</label>
+                        <select id="serviceType" name="serviceType" required>
+                            <option value="">Select a service</option>
+                            <option value="consultancy">Consultancy Services</option>
+                            <option value="training">Corporate Training</option>
+                            <option value="staffing">Talent/Staffing Solutions</option>
+                            <option value="project">Project Support</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="technology">Technology Domain *</label>
+                        <select id="technology" name="technology" required>
+                            <option value="">Select technology domain</option>
+                            <option value="ai">Artificial Intelligence</option>
+                            <option value="vlsi">VLSI Design</option>
+                            <option value="robotics">Robotics</option>
+                            <option value="iot">IoT & Embedded Systems</option>
+                            <option value="multiple">Multiple Domains</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectDuration">Project Duration</label>
+                        <select id="projectDuration" name="projectDuration">
+                            <option value="">Select duration</option>
+                            <option value="short-term">Short-term (1-3 months)</option>
+                            <option value="medium-term">Medium-term (3-6 months)</option>
+                            <option value="long-term">Long-term (6+ months)</option>
+                            <option value="ongoing">Ongoing/Continuous</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="teamSize">Team Size Required</label>
+                        <select id="teamSize" name="teamSize">
+                            <option value="">Select team size</option>
+                            <option value="1-2">1-2 professionals</option>
+                            <option value="3-5">3-5 professionals</option>
+                            <option value="6-10">6-10 professionals</option>
+                            <option value="10+">10+ professionals</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="experienceLevel">Experience Level Required</label>
+                        <select id="experienceLevel" name="experienceLevel">
+                            <option value="">Select experience level</option>
+                            <option value="fresher">Fresher/Entry Level</option>
+                            <option value="1-3">1-3 years</option>
+                            <option value="3-5">3-5 years</option>
+                            <option value="5-10">5-10 years</option>
+                            <option value="10+">10+ years</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="budget">Budget Range (Optional)</label>
+                        <select id="budget" name="budget">
+                            <option value="">Select budget range</option>
+                            <option value="under-50k">Under ₹50,000</option>
+                            <option value="50k-1l">₹50,000 - ₹1,00,000</option>
+                            <option value="1l-5l">₹1,00,000 - ₹5,00,000</option>
+                            <option value="5l-10l">₹5,00,000 - ₹10,00,000</option>
+                            <option value="10l+">₹10,00,000+</option>
+                            <option value="negotiable">Negotiable</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="projectDescription">Project Description/Requirements *</label>
+                        <textarea id="projectDescription" name="projectDescription" rows="5" placeholder="Please describe your project requirements, specific skills needed, deliverables, and any other relevant details..." required></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="timeline">Timeline/Deadline</label>
+                        <input type="text" id="timeline" name="timeline" placeholder="e.g., ASAP, Within 2 weeks, By end of month">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="additionalInfo">Additional Information</label>
+                        <textarea id="additionalInfo" name="additionalInfo" rows="3" placeholder="Any additional information, special requirements, or questions..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="newsletter" value="yes">
+                            <span class="checkmark"></span>
+                            I would like to receive updates about USK Services and industry insights
+                        </label>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" name="agreement" value="yes" required>
+                            <span class="checkmark"></span>
+                            I agree to the terms and conditions and consent to being contacted regarding my inquiry *
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">Submit Requirement</button>
+                        <button type="reset" class="btn btn-outline">Reset Form</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Benefits Section -->
+    <section class="benefits-section">
+        <div class="container">
+            <h2>Why Choose USK Services?</h2>
+            <div class="benefits-grid">
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <h3>Quick Turnaround</h3>
+                    <p>Fast response and quick deployment of resources for your urgent project needs.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Quality Assured</h3>
+                    <p>All our professionals are pre-screened and trained to meet industry standards.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-handshake"></i>
+                    </div>
+                    <h3>Flexible Engagement</h3>
+                    <p>Choose from consultancy, training, or staffing solutions based on your requirements.</p>
+                </div>
+                <div class="benefit-card">
+                    <div class="benefit-icon">
+                        <i class="fas fa-headset"></i>
+                    </div>
+                    <h3>24/7 Support</h3>
+                    <p>Round-the-clock support and communication throughout the project lifecycle.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>USK Services LLP</h3>
+                    <p>Empowering Innovation in AI, VLSI, Robotics & IoT</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="services.html">Services</a></li>
+                        <li><a href="clients.html">For Clients</a></li>
+                        <li><a href="students.html">For Students</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <p><i class="fas fa-phone"></i> +91-9246641023</p>
+                    <p><i class="fas fa-envelope"></i> contact@uskservices.com</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 USK Services LLP. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
